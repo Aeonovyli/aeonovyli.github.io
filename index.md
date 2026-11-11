@@ -6,7 +6,7 @@ title: Home Page | Aeonovyli's personal website
 # Welcome
 Hello, welcome to the complex world of my brain. If you've been here before you know that I sit like a spider in a vast web of spaghetti code, ready to trap intruders as best as I might with my petty scripts.
 
-I am a teenager who's addicted to coding, communities and, unfortunately, watching ice shatter (which never happens because I live near the equator. I think some people would have something to say if I didn't.)
+I am a teenager who's addicted to coding, communities and, unfortunately, watching ice shatter (which never happens because I live near the equator. I think some people would have something to say if I did.)
 
 I am mostly interested in two things; creativeness and my book—not counting, of course, BZFlag.
 

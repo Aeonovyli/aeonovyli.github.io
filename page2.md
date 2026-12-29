@@ -140,11 +140,33 @@ Leave a message below. Only logged-in users can use this feature.
     }
   }
 
-  function toggleEdit(id) {
-    const textSpan = document.getElementById(`text-${id}`);
-    const currentContent = textSpan.innerText;
-    textSpan.parentElement.innerHTML = `<textarea id="edit-input-${id}" style="width:100%; margin-top:10px; background:rgba(20,20,20,0.8); color:#ffd700; border:1px solid #00f0ff; padding:8px; font-family: 'Cormorant Garamond', serif;">${currentContent}</textarea><div style="margin-top:5px;"><button onclick="saveEdit('${id}')" style="color:#00f0ff; background:none; border:1px solid #00f0ff; cursor:pointer; padding:2px 10px; border-radius:4px; font-family: 'Cormorant Garamond', serif;">Save</button><button onclick="loadMessages()" style="color:ff4500; background:none; border:none; cursor:pointer; margin-left:10px; font-family: 'Cormorant Garamond', serif;">Cancel</button></div>`;
-  }
+function toggleEdit(id) {
+  const textSpan = document.getElementById(`text-${id}`);
+  const currentContent = textSpan.textContent;
+  const parent = textSpan.parentElement;
+  parent.innerHTML = '';
+
+  const textarea = document.createElement('textarea');
+  textarea.id = `edit-input-${id}`;
+  textarea.value = currentContent;
+  textarea.style.cssText = "width:100%; margin-top:10px; background:rgba(20,20,20,0.8); color:#ffd700; border:1px solid #00f0ff; padding:8px; font-family:'Cormorant Garamond', serif;";
+
+  const btnWrap = document.createElement('div');
+  btnWrap.style.marginTop = '5px';
+
+  const saveBtn = document.createElement('button');
+  saveBtn.textContent = 'Save';
+  saveBtn.style.cssText = "color:#00f0ff; background:none; border:1px solid #00f0ff; cursor:pointer; padding:2px 10px; border-radius:4px; font-family:'Cormorant Garamond', serif;";
+  saveBtn.onclick = () => saveEdit(id);
+
+  const cancelBtn = document.createElement('button');
+  cancelBtn.textContent = 'Cancel';
+  cancelBtn.style.cssText = "color:#ff4500; background:none; border:none; cursor:pointer; margin-left:10px; font-family:'Cormorant Garamond', serif;";
+  cancelBtn.onclick = () => loadMessages();
+
+  btnWrap.append(saveBtn, cancelBtn);
+  parent.append(textarea, btnWrap);
+}
 
   async function saveEdit(id) {
     const newContent = document.getElementById(`edit-input-${id}`).value;
